@@ -1,0 +1,432 @@
+{
+  "entities": {
+    "StoreProfile": {
+      "title": "StoreProfile",
+      "description": "Shop profile and receipt configuration for a Malawi phone accessories POS store.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the store owner."
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the phone accessories shop."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "City or market location in Malawi."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Contact phone number printed on receipts."
+        },
+        "receiptFooter": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Warranty or thank-you note printed at the bottom of receipts."
+        },
+        "nextReceiptSeq": {
+          "type": "integer",
+          "description": "Monotonic counter for generating sequential receipt numbers."
+        },
+        "seededDemo": {
+          "type": "boolean",
+          "description": "Whether the starter Malawi stock items have been loaded."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeName",
+        "location",
+        "phone",
+        "receiptFooter",
+        "nextReceiptSeq",
+        "seededDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Phone case, charger, or cable SKU tracked in inventory with MWK pricing.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Owner UID."
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9\\-_]+$",
+          "description": "Unique product SKU code."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Product name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["cases", "chargers", "cables", "accessories"],
+          "description": "Accessory category."
+        },
+        "compatibleModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Supported phone model or wattage specification."
+        },
+        "costPriceMwk": {
+          "type": "number",
+          "description": "Unit purchase cost in Malawi Kwacha (MWK)."
+        },
+        "sellingPriceMwk": {
+          "type": "number",
+          "description": "Unit retail selling price in Malawi Kwacha (MWK)."
+        },
+        "stockQty": {
+          "type": "integer",
+          "description": "Current on-hand stock quantity."
+        },
+        "lowStockThreshold": {
+          "type": "integer",
+          "description": "Minimum stock level before low-stock warning."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Product asset path or empty string."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether product is active in the POS register."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "sku",
+        "name",
+        "category",
+        "compatibleModel",
+        "costPriceMwk",
+        "sellingPriceMwk",
+        "stockQty",
+        "lowStockThreshold",
+        "imageUrl",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Completed or voided POS sale transaction in MWK.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Owner UID."
+        },
+        "receiptNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9\\-]+$",
+          "description": "Human-readable receipt number."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "airtel_money", "tnm_mpamba", "card"],
+          "description": "Malawi payment method."
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Mobile money or card reference ID."
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional walk-in customer name."
+        },
+        "subtotalMwk": {
+          "type": "number",
+          "description": "Subtotal before discount in MWK."
+        },
+        "discountMwk": {
+          "type": "number",
+          "description": "Discount amount in MWK."
+        },
+        "totalMwk": {
+          "type": "number",
+          "description": "Final total paid in MWK."
+        },
+        "totalCostMwk": {
+          "type": "number",
+          "description": "Total cost of goods sold in MWK."
+        },
+        "amountTenderedMwk": {
+          "type": "number",
+          "description": "Amount received from customer in MWK."
+        },
+        "changeDueMwk": {
+          "type": "number",
+          "description": "Change returned to customer in MWK."
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Total units sold in transaction."
+        },
+        "itemsSummary": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Compact summary string of sold line items."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "voided"],
+          "description": "Transaction lifecycle status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "receiptNumber",
+        "paymentMethod",
+        "paymentRef",
+        "customerName",
+        "subtotalMwk",
+        "discountMwk",
+        "totalMwk",
+        "totalCostMwk",
+        "amountTenderedMwk",
+        "changeDueMwk",
+        "itemCount",
+        "itemsSummary",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SaleItem": {
+      "title": "SaleItem",
+      "description": "Individual accessory line item inside a sale subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Owner UID."
+        },
+        "saleId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Parent sale document ID."
+        },
+        "productId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Referenced product document ID."
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9\\-_]+$",
+          "description": "Product SKU at time of sale."
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Product name at time of sale."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["cases", "chargers", "cables", "accessories"],
+          "description": "Product category."
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Units sold."
+        },
+        "unitPriceMwk": {
+          "type": "number",
+          "description": "Selling price per unit in MWK."
+        },
+        "unitCostMwk": {
+          "type": "number",
+          "description": "Cost price per unit in MWK."
+        },
+        "lineTotalMwk": {
+          "type": "number",
+          "description": "Line item total in MWK."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "saleId",
+        "productId",
+        "sku",
+        "productName",
+        "category",
+        "quantity",
+        "unitPriceMwk",
+        "unitCostMwk",
+        "lineTotalMwk",
+        "createdAt"
+      ]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Immutable inventory ledger entry recording stock inflows and outflows.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Owner UID."
+        },
+        "productId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Referenced product ID."
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Product name snapshot."
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9\\-_]+$",
+          "description": "Product SKU snapshot."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["sale", "restock", "adjustment", "void_restore"],
+          "description": "Stock movement reason."
+        },
+        "quantityDelta": {
+          "type": "integer",
+          "description": "Positive or negative stock change."
+        },
+        "previousStock": {
+          "type": "integer",
+          "description": "Stock quantity before change."
+        },
+        "newStock": {
+          "type": "integer",
+          "description": "Stock quantity after change."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional reason or supplier reference."
+        },
+        "saleId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Associated sale ID if movement was from a sale."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "productId",
+        "productName",
+        "sku",
+        "type",
+        "quantityDelta",
+        "previousStock",
+        "newStock",
+        "note",
+        "saleId",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/StoreProfile" },
+      "description": "Store profile and receipt settings, keyed by owner UID."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Accessory inventory catalog (phone cases, chargers, cables) with MWK prices."
+    },
+    "/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "POS sale receipts in MWK."
+    },
+    "/sales/{saleId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/SaleItem" },
+      "description": "Line items belonging to a specific sale receipt."
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Audit log of inventory restocks, adjustments, and sale deductions."
+    }
+  }
+}

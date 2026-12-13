@@ -1,0 +1,6 @@
+{
+  "name": "Nsika Mobile POS",
+  "description": "Malawi Kwacha (MWK) point-of-sale register and inventory tracking system for phone cases, chargers, and mobile accessories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
